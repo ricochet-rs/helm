@@ -32,6 +32,15 @@ tests:
             resources: ['events']
             verbs: ['list']
 
+  - it: should read limit ranges and quotas so refused resource settings are caught on save
+    asserts:
+      - contains:
+          path: rules
+          content:
+            apiGroups: ['']
+            resources: ['limitranges', 'resourcequotas']
+            verbs: ['get', 'list']
+
   - it: should read pod metrics so workers report memory and CPU
     asserts:
       - contains:
