@@ -39,6 +39,11 @@ rules:
   - apiGroups: [""]
     resources: ["events"]
     verbs: ["list"]
+  # Ricochet refuses app resource settings the namespace's limit ranges and
+  # quotas would reject, and skips that check when it cannot read them
+  - apiGroups: [""]
+    resources: ["limitranges", "resourcequotas"]
+    verbs: ["get", "list"]
   {{- end }}
   {{- if gt (int .Values.replicaCount) 1 }}
   - apiGroups: ["coordination.k8s.io"]
